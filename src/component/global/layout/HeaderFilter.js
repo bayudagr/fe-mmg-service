@@ -8,6 +8,7 @@ const HeaderFilter = ({
     children,
     backUrl,
     addButton = false,
+    addButtonText = "Add",
     onClickAdd,
     additionalButton,
 }) => {
@@ -52,7 +53,7 @@ const HeaderFilter = ({
                                 icon={<PlusOutlined />}
                                 onClick={onClickAdd}
                             >
-                                Add
+                                {addButtonText}
                             </Button>
                         )}
                     </Space>

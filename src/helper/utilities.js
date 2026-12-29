@@ -97,4 +97,13 @@ const ShowConfirm = ({ title = "Confirm", message = "", onOk, onCancel }) => {
     })
 }
 
-export { ShowNotif, ShowConfirm }
+const ShowErrCatch = ({ message = "" }) => {
+    ShowNotif({
+        visible: true,
+        type: "error",
+        title: "Error Catch",
+        subtitle: message,
+    })
+}
+
+export { ShowNotif, ShowConfirm, ShowErrCatch }

@@ -1,5 +1,6 @@
 import React from "react"
 import { Form, Grid, Select } from "antd"
+import { useTranslation } from "../../../hook/useTranslation"
 
 const { Option } = Select
 
@@ -12,7 +13,6 @@ const Slt = ({
     buttonType,
     optionList = [],
     customClassLabel,
-    modifyRequiredRules,
     rules = [],
     ...rest
 }) => {
@@ -29,6 +29,24 @@ const Slt = ({
             {val?.LABEL}
         </Option>
     ))
+
+    const requiredRulesIdx = rules?.findIndex((item) =>
+        Object.keys(item).includes("required")
+    )
+    const errLabel =
+        label !== undefined ? label : name !== undefined ? name : "Field"
+    const LabelisRequired = useTranslation(`IsRequired`, `Is Required`)
+    const errorMessage = `${errLabel} ${LabelisRequired}`
+
+    const modifyRequiredRules = [...rules]
+    if (requiredRulesIdx !== undefined && requiredRulesIdx !== -1) {
+        let tempRequiredRules = { ...modifyRequiredRules[requiredRulesIdx] }
+        tempRequiredRules = {
+            ...tempRequiredRules,
+            message: tempRequiredRules?.message || errorMessage,
+        }
+        modifyRequiredRules[requiredRulesIdx] = { ...tempRequiredRules }
+    }
 
     return (
         <Form.Item

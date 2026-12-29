@@ -1,9 +1,9 @@
 import { Layout, Grid } from "antd"
-// import AppNavbar from "./app-navbar/AppNavbar"
-// import Sidebar from "./app-sidebar/Sidebar"
+import AppNavbar from "./app-navbar/AppNavbar"
+import Sidebar from "./app-sidebar/Sidebar"
 import { useEffect, useState } from "react"
 
-// const { Content, Header } = Layout
+const { Content, Header } = Layout
 
 const AppContainer = ({ children }) => {
     const { xs } = Grid.useBreakpoint()
@@ -28,24 +28,23 @@ const AppContainer = ({ children }) => {
     }, [xs])
 
     return (
-        // <Layout id="base-app" trigger={null} collapsible collapsed={true}>
-        //     <Sidebar
-        //         sidebarCollapsed={sidebarCollapsed}
-        //         setSidebarCollapsed={setSidebarCollapsed}
-        //     />
-        //     <Layout id="container-app">
-        //         <Header id="header-app">
-        //             <AppNavbar
-        //                 sidebarCollapsed={sidebarCollapsed}
-        //                 setSidebarCollapsed={setSidebarCollapsed}
-        //             />
-        //         </Header>
-        //         <Content style={{ overflowY: "auto" }}>
-        //             <div id="content-wrapper">{children}</div>
-        //         </Content>
-        //     </Layout>
-        // </Layout>
-        <div>Sample page</div>
+        <Layout id="base-app" trigger={null} collapsible collapsed={true}>
+            <Sidebar
+                sidebarCollapsed={sidebarCollapsed}
+                setSidebarCollapsed={setSidebarCollapsed}
+            />
+            <Layout id="container-app">
+                <Header id="header-app">
+                    <AppNavbar
+                        sidebarCollapsed={sidebarCollapsed}
+                        setSidebarCollapsed={setSidebarCollapsed}
+                    />
+                </Header>
+                <Content style={{ overflowY: "auto" }}>
+                    <div id="content-wrapper">{children}</div>
+                </Content>
+            </Layout>
+        </Layout>
     )
 }
 
